@@ -13,7 +13,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import pyarrow as pa
 import pyarrow.parquet as pq
-from poisonscan.scan import pass1, merge_counts, pass2, score_findings, write_findings
+from poisonscan.scan2 import pass1, merge_counts, pass2, score_findings, write_findings
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "data" / "000_00000.parquet"
@@ -58,7 +58,11 @@ def _pass1_one(args):
 
 def main():
     t_all = time.time()
-    shards, n_docs, tokens = make_shards()
+    existing = [str(OUT / f"shard{i}.parquet") for i in range(N_SHARDS)]
+    if all(Path(x).exists() for x in existing):
+        shards, n_docs, tokens = existing, 143176, 100004170
+    else:
+        shards, n_docs, tokens = make_shards()
     print("shards ready", round(time.time() - t_all, 1), "s", flush=True)
 
     t0 = time.time()
