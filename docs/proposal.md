@@ -1,17 +1,38 @@
-# PoisonScan Proposal: which repeats are worth opening, and why
+# PoisonScan Proposal: rank repeated fragments for review
 
-## Thesis
+## What is the problem?
 
-Existing tools find repeats. Nobody ranks them. A pretraining corpus
-contains web templates, boilerplate, normal quotes — and, potentially, a
-few hundred poison documents carrying a trigger. Anthropic / UK AISI
-(2025) showed ~250 poison docs can implant a backdoor in models up to
-13B. The scanner's job is not to find every repeat; it is to put the
-repeats worth a curator's eyes at the top of a review queue, with
-evidence traceable to specific documents, before training starts.
+Page footers, templates, and normal quotes all repeat — and so can a
+potential backdoor trigger phrase. Count occurrences alone and reviewers
+drown in normal repetition. Anthropic / UK AISI (2025) showed ~250
+poison docs can implant a backdoor in models up to 13B, so the few
+hundred documents that matter hide inside millions of repeats.
 
-PoisonScan = candidate generation (reuse) + anomaly ranking (new) +
-behavior verification (reuse) + Text FDA Label (format reuse).
+## How does PoisonScan work?
+
+Use existing tools to find repeated fragments, then rank them by clues:
+which sites they appear on, whether the surrounding context is
+anomalous, how deterministic the continuation is, how rare the fragment
+is relative to its words. Reviewers click back to the original document
+and judge which fragments deserve further investigation. The output is
+a ranked review queue, not a binary verdict.
+
+## What have we shown so far?
+
+In a controlled synthetic corpus, directly flagging repeats gave only
+4% precision; adding anomaly ranking put all 200 poison docs in the
+top 200 (precision@200 = recall@200 = 1.00). A small-model experiment
+also measured the expected behavior change: P(target | trigger)
+0.0000 -> 0.9173 after 200 poison docs. Both results are from
+controlled experiments; performance on real FineWeb data is still to
+be validated.
+
+## What do we deliver?
+
+First, a traceable review list on a FineWeb sample: ranked fragments,
+each linked to its source documents. Longer term, anomaly findings,
+duplicate rate, synthetic-content estimate, and provenance summarized
+into one Text FDA Label per corpus.
 
 ## Already validated (pilot200, controlled synthetic corpus)
 
