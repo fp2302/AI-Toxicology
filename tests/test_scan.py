@@ -8,7 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import pyarrow as pa
 import pyarrow.parquet as pq
-from poisonscan.scan import scan
+from poisonscan.scan2 import scan
 
 FRAGMENT = "the quiet harbor banana glows"
 
