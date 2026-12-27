@@ -40,7 +40,7 @@ Two separate validations, neither is a FineWeb result yet:
 | DetectGPT / RAID | synthetic-text baseline; detector evaluation harness | scores need recalibration per generator/domain before estimating synthetic share |
 | Data Provenance Initiative / Data Nutrition Project | source/license/creator fields; FDA-inspired label format | provenance says where data came from; audit findings must trace to docs |
 
-## Design: filter all triggers fast
+## Design: rank repeated fragments for review
 
 Pipeline, each stage streaming and shardable:
 
